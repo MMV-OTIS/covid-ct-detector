@@ -45,7 +45,7 @@ DEPARTMENT = "Department of Medical Radiology Techniques"
 UNIVERSITY_AR = "University of Al-Maarif"
 SUPERVISOR = "M.Sc. Rasheed Mujahid"
 SUPERVISOR_TITLE = "Master's Degree in Medical Imaging"
-TEAM_LEFT = ["Yasser Ammar Ali", "Yasser Hamed"]
+TEAM_LEFT = ["Yasser Ammar Ali", "Yasser Hamed", "Yasser Ammar Hameed"]
 TEAM_RIGHT = ["Yasser Bilal", "Waleed Kamel Hassan", "Waleed Khaled Omair"]
 # measured results of the project (from the evaluation runs)
 INTERNAL_ACC = "99.00"
@@ -283,7 +283,8 @@ def hero_html():
 def upload_title_html():
     return ('<div class="cta"><div class="uptitle">&#9729; Upload CT Image &nbsp;·&nbsp; '
             'drag and drop your chest CT image below, or click Browse &nbsp;·&nbsp; '
-            'Supported formats: JPG, PNG</div></div>')
+            'Supported formats: JPG, PNG<br><span style="opacity:.75;font-size:13px">'
+            'Please do not upload images that contain patient names or personal information.</span></div></div>')
 
 
 def result_cards_html(classes, probs=None):
