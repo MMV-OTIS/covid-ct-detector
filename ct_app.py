@@ -41,7 +41,7 @@ tf = transforms.Compose([
 
 # ----------------------------------------------------------------- project info (edit here)
 UNIVERSITY = "Al-Maarif University"
-DEPARTMENT = "Department of Medical Radiology Techniques"
+DEPARTMENT = "Department of Medical Instrumentation Engineering Technologies"
 UNIVERSITY_AR = "University of Al-Maarif"
 SUPERVISOR = "M.Sc. Rasheed Mujahid"
 SUPERVISOR_TITLE = "Master's Degree in Medical Imaging"
@@ -269,11 +269,11 @@ def hero_html():
     <div class="cta" id="home"><div class="hero">
       <div>
         <h1>Chest <em>CT</em> Analysis<br>Using <em>AI</em></h1>
-        <p>Detect COVID-19 or Non-COVID from Chest CT with high accuracy using Artificial Intelligence.</p>
+        <p>A research tool that uses deep learning to classify Chest CT images as COVID-19 or Non-COVID.</p>
         <div class="chips">
-          <div class="chip"><i>&#9678;</i><span>High<br>Accuracy</span></div>
+          <div class="chip"><i>&#9678;</i><span>Deep<br>Learning</span></div>
           <div class="chip"><i>&#9889;</i><span>Fast<br>Analysis</span></div>
-          <div class="chip"><i>&#128737;</i><span>Reliable<br>Results</span></div>
+          <div class="chip"><i>&#128737;</i><span>Research<br>Tool Only</span></div>
         </div>
       </div>
       <div>{LUNGS_SVG}</div>
@@ -318,6 +318,7 @@ def analysis_panel_html(img_b64, classes, probs):
         {result_cards_html(classes, probs)}
         <div style="margin-top:14px">{bars}</div>
         {note}
+        <div class="small" style="margin-top:10px">Research tool only. This result is not a diagnosis and does not replace a doctor.</div>
       </div>
     </div></div>""")
 
@@ -329,7 +330,7 @@ def info_row_html(classes, probs=None):
         <h3>&#128278; About This Project</h3>
         <p>This project uses deep learning techniques to analyze chest CT scans and classify them into:</p>
         <ul class="ok"><li>COVID-19</li><li>Non-COVID</li></ul>
-        <p>Our goal is to support early and accurate diagnosis for better healthcare.</p>
+        <p>This is a research tool only. It does not replace a doctor.</p>
         <a class="more" href="#results" target="_self">Learn More &rarr;</a>
       </div>
       <div class="panel" id="how">
@@ -358,8 +359,10 @@ def results_html():
         <div class="met"><b>{EXTERNAL_ACC}%</b><span>External test accuracy (400 held-out images)</span></div>
       </div>
       <div class="tw"><table class="t"><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Images</th></tr>{rows}</table></div>
-      <div class="small">Model: ResNet-18 (transfer learning) trained on the SARS-CoV-2 CT-scan dataset (COVID vs non-COVID).
-      Limitation: the dataset comes from 120 patients, so slices of the same patient may appear in both training and
+      <div class="small"><b>Network:</b> ResNet-18, a convolutional neural network pre-trained on ImageNet and fine-tuned
+      with transfer learning. <b>Image source:</b> SARS-CoV-2 CT-scan dataset (Kaggle; Soares et al., 2020), 2,482 chest CT
+      images (COVID vs non-COVID) from 120 patients.<br>
+      <b>Limitation:</b> the dataset comes from 120 patients, so slices of the same patient may appear in both training and
       testing; results on new patients may be lower.</div>
     </div></div>""")
 
@@ -373,8 +376,8 @@ def footer_html():
       <div><h4>Project Team</h4><div class="team"><div class="col">{left}</div><div class="col">{right}</div></div></div>
       <div class="slogan">Better Diagnosis ... A Healthier Future</div>
     </div>
-    <div class="disc">&#9888; Academic project only. This tool is NOT a medical device and does not replace
-    diagnosis by a doctor or a laboratory test (PCR).</div></div>""")
+    <div class="disc">&#9888; Research tool only. This is an academic research aid, NOT a medical device. Its output is not a
+    diagnosis and does not replace a doctor or a laboratory test (PCR).</div></div>""")
 
 
 def notice_html(text):
